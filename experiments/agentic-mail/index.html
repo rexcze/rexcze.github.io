@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" class="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>agentic-mail · Experiments · Jakub Bittner</title>
+<meta name="description" content="An AI agent gets its own receive-only mailbox on Cloudflare, read through an OAuth-protected MCP server. An experiment by Jakub Bittner.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="agentic-mail · Jakub Bittner">
+<meta property="og:description" content="An AI agent gets its own receive-only mailbox on Cloudflare, read through an OAuth-protected MCP server. An experiment by Jakub Bittner.">
+<meta property="og:url" content="https://jakubbittner.cz/experiments/agentic-mail/">
+<meta property="og:image" content="https://jakubbittner.cz/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#a6b3bc">
+<link rel="canonical" href="https://jakubbittner.cz/experiments/agentic-mail/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/system.css">
+<link rel="stylesheet" href="../../assets/ui/cards.css">
+<link rel="stylesheet" href="../../assets/motion/motion.css">
+<link rel="stylesheet" href="../../assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #a6b3bc; --p-surface: #b2bdc5; --p-ink: #1c1c1c; --p-muted: #38424a;
+  --p-accent: #2c3620; --p-accent-ink: #e3e2da; --p-action: #2c3620; --p-action-ink: #e3e2da;
+  --p-inv-bg: #2c3620; --p-inv-surface: #39422d; --p-inv-ink: #ffffff; --p-inv-muted: #a8ada3;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #2c3620; --p-inv-action: #ffffff; --p-inv-action-ink: #2c3620;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<style>
+  body [lang="en"] { display: none; }
+  html.en body [lang="cs"] { display: none; }
+  html.en body [lang="en"] { display: revert; }
+  .lang { display: inline-flex; gap: var(--s-1); }
+  .lang button { font: inherit; font-weight: 500; font-size: 15px; background: none; border: 0; color: var(--muted); cursor: pointer; min-width: 44px; min-height: 44px; padding: 0 var(--s-2); }
+  .lang button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .talk-cover { display: block; width: 100%; height: auto; border-radius: var(--r-card, 16px); box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+  .talk-meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); color: var(--muted); }
+  .decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s-4); }
+  .deck { background: var(--surface); border-radius: var(--r-card, 16px); padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-4); }
+  .deck h3 { margin: 0; }
+  .talk-block { padding-block: clamp(40px, 7vw, 96px); }
+  .talk-hero { padding-top: 128px; }
+  .talk-block + .talk-block { border-top: 1px solid rgba(28,28,28,.12); }
+  .talk-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; margin: 0; hyphens: manual; -webkit-hyphens: manual; }
+  .talk-foot { padding-block: 32px 48px; border-top: 1px solid rgba(28,28,28,.12); color: var(--muted); }
+  .talk-foot__row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .talk-foot a { color: inherit; }
+  .points { display: grid; gap: var(--s-3); padding-left: 1.2em; margin: 0; }
+  .talk-list { display: grid; gap: var(--s-4); }
+  .talk-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-5); align-items: center; background: var(--surface); border-radius: var(--r-card, 16px); padding: var(--s-5); }
+  .talk-card img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .talk-card h2 { margin: 0; font-size: var(--t-h2, 32px); }
+  @media (max-width: 767px) { .talk-card { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="../../assets/construction.css">
+<link rel="stylesheet" href="../../assets/experiments.css">
+</head>
+<body>
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top" data-cs="Přeskočit na obsah" data-en="Skip to content">Skip to content</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../"><span lang="cs">← Experimenty</span><span lang="en">← Experiments</span></a></div>
+    </nav>
+    <a class="nav__logo" href="../../"><span class="mark mark--initial" aria-hidden="true">J</span>Jakub Bittner</a>
+    <div class="nav__actions">
+      <span class="lang" role="group" aria-label="Language">
+        <button type="button" data-set="cs" aria-pressed="false">CZ</button>
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="talk-block talk-hero" aria-labelledby="exp-h">
+    <div class="wrap stack-5">
+      <p class="t-label"><span class="status status--active"><span lang="cs">aktivní</span><span lang="en">active</span></span> <span class="muted">· <span lang="cs">Experiment</span><span lang="en">Experiment</span> · <span lang="cs">prosinec 2026</span><span lang="en">December 2026</span></span></p>
+      <h1 id="exp-h">agentic-mail</h1>
+      <p class="t-lead"><span lang="cs">Soukromá schránka jen pro čtení pro AI agenta</span><span lang="en">A private, receive-only mailbox for an AI agent</span></p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="https://github.com/rexcze/agentic-mail" rel="me"><span lang="cs">Kód na GitHubu</span><span lang="en">Code on GitHub</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--secondary" href="../"><span lang="cs">Všechny experimenty</span><span lang="en">All experiments</span></a>
+      </div>
+      <p class="t-small muted"><span lang="cs">Článek vypráví příběh. Praktický návod k použití je v README na GitHubu.</span><span lang="en">This page is the story. The practical how-to is in the README on GitHub.</span></p>
+    </div>
+  </div>
+  <div class="talk-block">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-4"><h2><span lang="cs">Proč jsem to postavil</span><span lang="en">Why I built it</span></h2></div>
+        <div class="span-8 stack-4 t-body">
+          <p><span lang="cs">Chtěl jsem, aby AI agent uměl číst poštu, která je určená jemu: účtenky, letenky, reporty, dokumenty, které mu přepošlu. Dát mu přístup do mého Gmailu je špatný obchod. Vidí všechno a každý e-mail může obsahovat text, který se agenta snaží ovládnout (prompt injection).</span><span lang="en">I wanted an AI agent to read the mail that is meant for it: receipts, tickets, reports, documents I forward to it. Giving it access to my Gmail is a bad trade. It would see everything, and any email can carry text that tries to steer the agent (prompt injection).</span></p>
+          <p><span lang="cs">Vlastní adresa tu první část řeší. Jenže na ni může psát kdokoli, takže se schránka sama stane místem, kudy se dá útočit. Experiment je pokus postavit to tak, aby to dávalo smysl i z pohledu bezpečáka.</span><span lang="en">A dedicated address solves the first part. But anyone can write to it, so the mailbox itself becomes an attack surface. The experiment is an attempt to build this in a way that also makes sense to a security person.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="talk-block">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-4"><h2><span lang="cs">Jak o tom přemýšlím</span><span lang="en">The thinking</span></h2></div>
+        <div class="span-8 stack-4 t-body">
+          <p><span lang="cs">Pošta se třídí už při příjmu. Do složky, kterou agent vidí, se dostane jen zpráva od povoleného odesílatele, která prošla ověřením DMARC. Všechno ostatní jde do karantény, na kterou agent nikdy nedosáhne. Kontroluje ji jen vlastník.</span><span lang="en">Mail is sorted on arrival. Only a message from an allowlisted sender that passed DMARC lands in the folder the agent can see. Everything else goes to quarantine, which the agent can never reach. Only the owner reviews it.</span></p>
+          <p><span lang="cs">Agent má minimum pravomocí: čte, stahuje přílohy a archivuje. Neumí posílat, mazat ani vracet z archivu. Obsah e-mailu je pro model označený jako nedůvěryhodný. Ví se, že to prompt injection jen zmírňuje, ne odstraňuje, a README to otevřeně říká.</span><span lang="en">The agent has minimal powers: read, fetch attachments, archive. It cannot send, delete or unarchive. Email content is marked as untrusted for the model. The README says openly that this mitigates prompt injection and does not eliminate it.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="talk-block">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-4"><h2><span lang="cs">Architektura</span><span lang="en">Architecture</span></h2></div>
+        <div class="span-8 stack-4 t-body">
+          <ol class="points">
+            <li><span lang="cs">Odesílatel pošle zprávu na adresu agenta, kterou přijme Cloudflare Email Routing.</span><span lang="en">A sender writes to the agent’s address, which Cloudflare Email Routing receives.</span></li>
+            <li><span lang="cs">Worker uloží surový e-mail do KV dřív, než ho zpracuje, takže chyba při parsování zprávu neztratí.</span><span lang="en">A Worker stores the raw email in KV before parsing it, so a parsing failure does not lose the message.</span></li>
+            <li><span lang="cs">Zpráva se rozparsuje a zařadí: povolený odesílatel a DMARC pass jde do inboxu, ostatní do karantény. Metadata a text jdou do D1, přílohy do KV.</span><span lang="en">The message is parsed and classified: allowlisted sender plus DMARC pass goes to the inbox, the rest to quarantine. Metadata and text go to D1, attachments to KV.</span></li>
+            <li><span lang="cs">Agent se připojí přes vzdálený MCP server a přihlásí se přes GitHub OAuth. Projde jen můj účet a oprávnění se kontroluje při každém požadavku.</span><span lang="en">The agent connects through a remote MCP server and signs in with GitHub OAuth. Only my account is accepted, and it is re-checked on every request.</span></li>
+            <li><span lang="cs">Každý dotaz je napevno omezený na inbox. Denní cron maže starou karanténu a archiv.</span><span lang="en">Every query is hard-coded to the inbox. A daily cron purges old quarantine and archive.</span></li>
+          </ol>
+          <p><span lang="cs">Celé to běží na bezplatném plánu Cloudflare Workers, bez serverů.</span><span lang="en">All of it runs on the Cloudflare Workers Free plan, with no servers.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="talk-block">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-4"><h2><span lang="cs">Co to umí a co ne</span><span lang="en">What it can and cannot do</span></h2></div>
+        <div class="span-8 stack-4 t-body">
+          <ul class="points">
+            <li><span lang="cs">Umí: číst poštu z povolených zdrojů, vypsat zprávy, načíst tělo a přílohy, archivovat.</span><span lang="en">It can: read mail from allowed sources, list messages, fetch bodies and attachments, archive.</span></li>
+            <li><span lang="cs">Neumí: posílat poštu. Je to jen příjem, jedna schránka a jeden vlastník.</span><span lang="en">It cannot: send mail. It is receive-only, one mailbox and one owner.</span></li>
+            <li><span lang="cs">Agent vidí jen prostý text, ne HTML ani obrázky. Šifrované přílohy musí rozšifrovat lokálně.</span><span lang="en">The agent sees plain text only, no HTML or images. Encrypted attachments have to be decrypted locally.</span></li>
+            <li><span lang="cs">Povolení podle odesílatele je jen tak silné jako DMARC. U celé domény může projít kdokoli, kdo za ni umí posílat.</span><span lang="en">Allowlisting by sender is only as strong as DMARC. For a whole domain, anyone who can send as that domain passes.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="talk-block">
+    <div class="wrap stack-4">
+      <h2><span lang="cs">Stav experimentu</span><span lang="en">Where it stands</span></h2>
+      <p class="t-body"><span lang="cs">První fáze (příjem a čtení pošty) je nasazená a ověřená od začátku prosince. Posílání odpovědí je zatím jen nápad: poznámky k němu jsou v repozitáři, ale nic neslibuji. Jak to bude dál, uvidím podle toho, jak mi to v praxi pomáhá.</span><span lang="en">The first phase (receiving and reading mail) has been deployed and verified since early December. Sending replies is so far only an idea: the notes are in the repository, but I promise nothing. What happens next depends on how useful it turns out in practice.</span></p>
+    </div>
+  </div>
+</main>
+
+<footer class="talk-foot">
+  <div class="wrap talk-foot__row">
+    <span>&copy; <span id="y">2026</span> <a href="../../">Jakub Bittner</a> · <a href="https://www.linkedin.com/in/jakubbittner" rel="me">LinkedIn</a></span>
+    <span class="lang" role="group" aria-label="Language"><button type="button" data-set="cs" aria-pressed="false">CZ</button><button type="button" data-set="en" aria-pressed="true">EN</button></span>
+  </div>
+</footer>
+
+<script type="module" src="../../assets/system.js"></script>
+<script type="module" src="../../assets/motion/motion.js"></script>
+<script type="module" src="../../assets/layout/layout.js"></script>
+<script>
+  (function () {
+    var root = document.documentElement;
+    function set(l) {
+      root.classList.toggle('en', l === 'en');
+      root.lang = l;
+      document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+      document.querySelectorAll('[data-cs]').forEach(function (e) { var t = e.getAttribute('data-' + l); if (e.matches('a')) e.textContent = t; else e.setAttribute('aria-label', t); });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'cs' || q === 'en') saved = q;
+    set(saved || ((navigator.language || 'cs').slice(0, 2) === 'cs' ? 'cs' : 'en'));
+    document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
+    document.getElementById('y').textContent = new Date().getFullYear();
+  })();
+</script>
+<!-- Cloudflare Web Analytics (cookieless) -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "575ea0f885684153b98e15616776df1f"}'></script>
+<div class="uc-note" role="note"><span lang="cs">Web je ve výstavbě</span><span lang="en">Site under construction</span></div>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" class="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nutrition-framework · Experiments · Jakub Bittner</title>
+<meta name="description" content="A set of rules and an AI agent that plans meals and fills the grocery basket on Rohlik. An experiment by Jakub Bittner.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="nutrition-framework · Jakub Bittner">
+<meta property="og:description" content="A set of rules and an AI agent that plans meals and fills the grocery basket on Rohlik. An experiment by Jakub Bittner.">
+<meta property="og:url" content="https://jakubbittner.cz/experiments/nutrition-framework/">
+<meta property="og:image" content="https://jakubbittner.cz/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#a6b3bc">
+<link rel="canonical" href="https://jakubbittner.cz/experiments/nutrition-framework/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/system.css">
+<link rel="stylesheet" href="../../assets/ui/cards.css">
+<link rel="stylesheet" href="../../assets/motion/motion.css">
+<link rel="stylesheet" href="../../assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #a6b3bc; --p-surface: #b2bdc5; --p-ink: #1c1c1c; --p-muted: #38424a;
+  --p-accent: #2c3620; --p-accent-ink: #e3e2da; --p-action: #2c3620; --p-action-ink: #e3e2da;
+  --p-inv-bg: #2c3620; --p-inv-surface: #39422d; --p-inv-ink: #ffffff; --p-inv-muted: #a8ada3;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #2c3620; --p-inv-action: #ffffff; --p-inv-action-ink: #2c3620;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<style>
+  body [lang="en"] { display: none; }
+  html.en body [lang="cs"] { display: none; }
+  html.en body [lang="en"] { display: revert; }
+  .lang { display: inline-flex; gap: var(--s-1); }
+  .lang button { font: inherit; font-weight: 500; font-size: 15px; background: none; border: 0; color: var(--muted); cursor: pointer; min-width: 44px; min-height: 44px; padding: 0 var(--s-2); }
+  .lang button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .talk-cover { display: block; width: 100%; height: auto; border-radius: var(--r-card, 16px); box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+  .talk-meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); color: var(--muted); }
+  .decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s-4); }
+  .deck { background: var(--surface); border-radius: var(--r-card, 16px); padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-4); }
+  .deck h3 { margin: 0; }
+  .talk-block { padding-block: clamp(40px, 7vw, 96px); }
+  .talk-hero { padding-top: 128px; }
+  .talk-block + .talk-block { border-top: 1px solid rgba(28,28,28,.12); }
+  .talk-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; margin: 0; hyphens: manual; -webkit-hyphens: manual; }
+  .talk-foot { padding-block: 32px 48px; border-top: 1px solid rgba(28,28,28,.12); color: var(--muted); }
+  .talk-foot__row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .talk-foot a { color: inherit; }
+  .points { display: grid; gap: var(--s-3); padding-left: 1.2em; margin: 0; }
+  .talk-list { display: grid; gap: var(--s-4); }
+  .talk-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-5); align-items: center; background: var(--surface); border-radius: var(--r-card, 16px); padding: var(--s-5); }
+  .talk-card img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .talk-card h2 { margin: 0; font-size: var(--t-h2, 32px); }
+  @media (max-width: 767px) { .talk-card { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="../../assets/construction.css">
+<link rel="stylesheet" href="../../assets/experiments.css">
+</head>
+<body>
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top" data-cs="Přeskočit na obsah" data-en="Skip to content">Skip to content</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../"><span lang="cs">← Experimenty</span><span lang="en">← Experiments</span></a></div>
+    </nav>
+    <a class="nav__logo" href="../../"><span class="mark mark--initial" aria-hidden="true">J</span>Jakub Bittner</a>
+    <div class="nav__actions">
+      <span class="lang" role="group" aria-label="Language">
+        <button type="button" data-set="cs" aria-pressed="false">CZ</button>
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="talk-block talk-hero" aria-labelledby="exp-h">
+    <div class="wrap stack-5">
+      <p class="t-label"><span class="status status--trying"><span lang="cs">zkouším</span><span lang="en">trying</span></span> <span class="muted">· <span lang="cs">Experiment</span><span lang="en">Experiment</span> · <span lang="cs">prosinec 2026</span><span lang="en">December 2026</span></span></p>
+      <h1 id="exp-h">nutrition-framework</h1>
+      <p class="t-lead"><span lang="cs">Jídelníček a nákup na Rohlíku s AI agentem</span><span lang="en">Meal plans and grocery shopping with an AI agent</span></p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="https://github.com/rexcze/nutrition-framework" rel="me"><span lang="cs">Kód na GitHubu</span><span lang="en">Code on GitHub</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--secondary" href="../"><span lang="cs">Všechny experimenty</span><span lang="en">All experiments</span></a>
+      </div>
+      <p class="t-small muted"><span lang="cs">Článek vypráví příběh. Praktický návod k použití je v README na GitHubu.</span><span lang="en">This page is the story. The practical how-to is in the README on GitHub.</span></p>
+    </div>
+  </div>
+  <div class="talk-block">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-4"><h2><span lang="cs">Proč jsem to postavil</span><span lang="en">Why I built it</span></h2></div>
+        <div class="span-8 stack-4 t-body">
+          <p><span lang="cs">Příprava jídla je pro mě věčný boj: každý den se znovu rozhodovat, co jíst, co koupit a kdy to uvařit. Chtěl jsem systém pravidel, který tohle rozhodování odstraní a nechá ho na agentovi. Já jen jím podle plánu a odešlu objednávku.</span><span lang="en">Preparing food is a constant fight for me: deciding every day what to eat, what to buy and when to cook it. I wanted a set of rules that removes those decisions and hands them to an agent. I just eat by the plan and place the order.</span></p>
+          <p><span lang="cs">Cílem je rekompozice těla (méně tuku, víc svalů), ale hlavně to, aby se to dalo dlouhodobě dodržet bez vaření a bez přemýšlení.</span><span lang="en">The goal is body recomposition (less fat, more muscle), but above all something I can keep up long term without cooking or thinking about it.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="talk-block">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-4"><h2><span lang="cs">Jak o tom přemýšlím</span><span lang="en">The thinking</span></h2></div>
+        <div class="span-8 stack-4 t-body">
+          <p><span lang="cs">Framework je jen logika: jak z profilu spočítat denní čísla, zlatá pravidla, struktura dne, jak řešit sladké a chutě, jak nakupovat a jak se mění fáze. Je veřejný, protože v něm nejsou žádná osobní data.</span><span lang="en">The framework is only logic: how to turn a profile into daily numbers, golden rules, the structure of a day, how to handle sweets and cravings, how to shop and how phases change. It is public because it contains no personal data.</span></p>
+          <p><span lang="cs">Osobní věci (míry, preference, jídelníčky, ověřené produkty) patří do druhého, soukromého repozitáře. Díky tomu si framework může vzít kdokoli a založit si vlastní data podle šablon.</span><span lang="en">Personal things (measurements, preferences, plans, verified products) live in a second, private repository. That way anyone can take the framework and start their own data from the templates.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="talk-block">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-4"><h2><span lang="cs">Architektura</span><span lang="en">Architecture</span></h2></div>
+        <div class="span-8 stack-4 t-body">
+          <ol class="points">
+            <li><span lang="cs">Soukromý repozitář s daty drží profil, měření a jídelníčky. Framework leží vedle něj jako veřejný repozitář s pravidly.</span><span lang="en">A private data repository holds the profile, measurements and plans. The framework sits next to it as a public repository of rules.</span></li>
+            <li><span lang="cs">Agent (Claude Code, Codex, Cursor…) si instrukce najde sám v souboru AGENTS.md. Claude Code k tomu nabízí skill, který vede celý postup.</span><span lang="en">The agent (Claude Code, Codex, Cursor…) finds its instructions in AGENTS.md. Claude Code also gets a skill that guides the whole procedure.</span></li>
+            <li><span lang="cs">Přes MCP server Rohlíku agent projde nabídku a slevy a naplní košík. Každý se připojuje vlastním účtem a objednávku vždy odesílá člověk.</span><span lang="en">Through Rohlik’s MCP server the agent browses products and deals and fills the basket. Everyone connects with their own account, and a human always places the order.</span></li>
+            <li><span lang="cs">Týdenní rutina: změřit se, zhodnotit týden, sestavit jídelníček a košík. Podle měření se upravují fáze.</span><span lang="en">Weekly routine: measure, review the week, build the plan and basket. Phases are adjusted from the measurements.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="talk-block">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-4"><h2><span lang="cs">Co jsem se naučil</span><span lang="en">What I have learned</span></h2></div>
+        <div class="span-8 stack-4 t-body">
+          <p><span lang="cs">Do LESSONS.md si zapisuju, co se pokazilo, aby se to nestalo podruhé. Třeba že pokyn „zamrazit“ bez kroku „vytáhnout z mrazáku“ nefunguje, protože si na rozmrazení nikdo nevzpomene. Jídelníček proto začíná tabulkou „Z mrazáku“.</span><span lang="en">I write down in LESSONS.md what went wrong so it does not happen twice. For example, that an instruction to “freeze it” without a “take it out” step does not work, because nobody remembers to defrost. So every plan now starts with a “From the freezer” table.</span></p>
+          <p><span lang="cs">Podobně s upozorněními v kalendáři: když pípá každé jídlo, odklikávají se i ta důležitá. Upozornění proto dostávají jen kroky, kde je potřeba něco udělat.</span><span lang="en">Same with calendar reminders: when every meal beeps, the important ones get dismissed too. So only steps that need action get a reminder.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="talk-block">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-4"><h2><span lang="cs">Co to neumí</span><span lang="en">Limits</span></h2></div>
+        <div class="span-8 stack-4 t-body">
+          <ul class="points">
+            <li><span lang="cs">Nejde o lékařské ani nutriční doporučení. Čísla jsou orientační a pokyny lékaře mají vždy přednost.</span><span lang="en">It is not medical or nutritional advice. The numbers are rough estimates and a doctor’s instructions always come first.</span></li>
+            <li><span lang="cs">Je postavený na Rohlíku a dokumentace je česky.</span><span lang="en">It is built around Rohlik, and the documentation is in Czech.</span></li>
+            <li><span lang="cs">Je to systém pro jednoho člověka a jeho týden, ne produkt.</span><span lang="en">It is a system for one person and one week, not a product.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="talk-block">
+    <div class="wrap stack-4">
+      <h2><span lang="cs">Stav experimentu</span><span lang="en">Where it stands</span></h2>
+      <p class="t-body"><span lang="cs">Zkouším to a průběžně upravuju podle toho, co v praxi nefunguje. Jestli se z toho stane něco trvalého, nevím. Pravidla i poučení se ale dál doplňují.</span><span lang="en">I am trying it out and adjusting as things break in practice. Whether it becomes something lasting, I do not know. The rules and lessons keep getting updated for now.</span></p>
+    </div>
+  </div>
+</main>
+
+<footer class="talk-foot">
+  <div class="wrap talk-foot__row">
+    <span>&copy; <span id="y">2026</span> <a href="../../">Jakub Bittner</a> · <a href="https://www.linkedin.com/in/jakubbittner" rel="me">LinkedIn</a></span>
+    <span class="lang" role="group" aria-label="Language"><button type="button" data-set="cs" aria-pressed="false">CZ</button><button type="button" data-set="en" aria-pressed="true">EN</button></span>
+  </div>
+</footer>
+
+<script type="module" src="../../assets/system.js"></script>
+<script type="module" src="../../assets/motion/motion.js"></script>
+<script type="module" src="../../assets/layout/layout.js"></script>
+<script>
+  (function () {
+    var root = document.documentElement;
+    function set(l) {
+      root.classList.toggle('en', l === 'en');
+      root.lang = l;
+      document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+      document.querySelectorAll('[data-cs]').forEach(function (e) { var t = e.getAttribute('data-' + l); if (e.matches('a')) e.textContent = t; else e.setAttribute('aria-label', t); });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'cs' || q === 'en') saved = q;
+    set(saved || ((navigator.language || 'cs').slice(0, 2) === 'cs' ? 'cs' : 'en'));
+    document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
+    document.getElementById('y').textContent = new Date().getFullYear();
+  })();
+</script>
+<!-- Cloudflare Web Analytics (cookieless) -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "575ea0f885684153b98e15616776df1f"}'></script>
+<div class="uc-note" role="note"><span lang="cs">Web je ve výstavbě</span><span lang="en">Site under construction</span></div>
+</body>
+</html>
