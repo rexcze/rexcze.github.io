@@ -20,16 +20,20 @@ export default function (root, opts, lib) {
   root.classList.add('mo-wh');
   const words = lib.split(text, 'words').map(i => i.parentElement);
   if (lib.reduced()) { words.forEach(w => w.classList.add('is-on')); root.classList.add('is-done'); return {}; }
-  const from = opts.from ?? 0.85, to = opts.to ?? 0.45;
-  let n = -1;
+  const from = opts.from ?? 0.85, to = opts.to ?? 0.6;
+  // a bilingual statement holds one span per language: each lights over the same scroll range
+  const byLang = new Map();
+  words.forEach(w => { const key = w.closest('[lang]'); byLang.set(key, [...(byLang.get(key) || []), w]); });
+  const groups = [...byLang.values()];
+  let last = -1;
   const s = lib.scrub(text, (p, r) => {
     const vh = innerHeight, start = vh * from, end = vh * to;
     const t = lib.clamp((start - r.top) / Math.max(1, (start - end) + r.height));
     const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;   // page bottom: it can climb no further, the statement stands in full ink
-    const k = atEnd ? words.length : Math.round(t * words.length);
-    if (k === n) return;
-    n = k;
-    words.forEach((w, i) => w.classList.toggle('is-on', i < k));
+    const share = atEnd ? 1 : t;
+    if (share === last) return;
+    last = share;
+    groups.forEach(g => g.forEach((w, i) => w.classList.toggle('is-on', i < Math.round(share * g.length))));
   }, { mode: 'view' });
   return { destroy: s.destroy };
 }

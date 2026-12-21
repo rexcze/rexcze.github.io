@@ -2,9 +2,10 @@
 <html lang="en" class="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
 <head>
 <meta charset="utf-8">
+<script src="assets/lang.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jakub Bittner: security infrastructure lead</title>
-<meta name="description" content="Jakub Bittner builds security platforms from scratch and leads the teams that run them. 17 years at Czech security agencies, Red Hat and IBM.">
+<title data-cs="Jakub Bittner: bezpečnostní infrastruktura" data-en="Jakub Bittner: security infrastructure lead">Jakub Bittner: security infrastructure lead</title>
+<meta name="description" content="Jakub Bittner builds security platforms from scratch and leads the teams that run them. 17 years at Czech security agencies, Red Hat and IBM." data-cs="Stavím bezpečnostní platformy od nuly a vedu týmy, které je provozují. 17 let v českých bezpečnostních úřadech, Red Hatu a IBM." data-en="Jakub Bittner builds security platforms from scratch and leads the teams that run them. 17 years at Czech security agencies, Red Hat and IBM.">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Jakub Bittner: security infrastructure lead">
 <meta property="og:description" content="I build security platforms from scratch and lead the teams that run them. IBM, ex-Red Hat, NÚKIB.">
@@ -44,13 +45,6 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <style>
-  /* the language switch: both languages sit in the page, the other one is hidden */
-  body [lang="en"] { display: none; }
-  html.en body [lang="cs"] { display: none; }
-  html.en body [lang="en"] { display: revert; }
-  .lang { display: inline-flex; gap: var(--s-1); }
-  .lang button { font: inherit; font-weight: 500; font-size: 15px; background: none; border: 0; color: var(--muted); cursor: pointer; min-width: 44px; min-height: 44px; padding: 0 var(--s-2); }
-  .lang button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
   /* the tool tiles inside the focus section */
   #focus .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); align-content: start; }
   #focus .tool { display: grid; justify-items: start; gap: var(--s-3); }
@@ -58,18 +52,20 @@
   #focus .more { margin-top: var(--s-2); font-size: var(--t-small); color: var(--muted); }
   #focus .focus-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
   #focus .focus-list li { padding-bottom: var(--s-5); border-bottom: 1px solid var(--line); font-size: var(--t-h3); line-height: 1.25; }
-  #career .rows .rows__name { display: flex; align-items: center; gap: var(--s-3); }
+  #career .rows .rows__name { display: flex; align-items: flex-start; gap: var(--s-3); }
   #career .rows p { margin: 0; }
+  #career .rows__desc { display: block; margin-top: var(--s-1); font-size: var(--t-small); font-weight: 400; color: var(--muted); }
+  #career .ic-tile { flex: none; }
+  #talks .talk-card img { max-width: 100%; }
   #career .rows__org, #career .rows__name span.rows__org { color: var(--ink); font-size: var(--t-small); }
   #leadership .card svg { margin-bottom: var(--s-4); }
   .closing__links .lang { margin-top: var(--s-2); }
-  @media (max-width: 1023px) { #career .rows .rows__name { flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 639px) { #career .rows .rows__name { flex-direction: column; align-items: flex-start; } }
   .closing .mark--initial { width: 28px; height: 28px; font-size: 16px; border-radius: 7px; }
   #leadership .lead { max-width: 52ch; }
     @media (max-width: 639px) { #focus .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
-<link rel="stylesheet" href="assets/experiments.css">
-<link rel="stylesheet" href="assets/construction.css">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <!-- type: service (a person offered for hire; no photographs of him supplied, so the page is type, real tool icons and flat colour)
@@ -77,24 +73,24 @@
      footer-dark, close head row (close-photo re-dealt, no photograph), rhythm dark-band (leadership), buttons block, mark initial, palette blush-sage-slate, type schibsted
      moments: word-highlight in #about (the statement) -->
 
-<header class="nav nav--split">
+<header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top" data-cs="Přeskočit na obsah" data-en="Skip to content">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">J</span>Jakub Bittner</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#about"><span lang="cs">O mně</span><span lang="en">About</span></a></div>
       <div class="nav__item"><a class="nav__link" href="#career"><span lang="cs">Kariéra</span><span lang="en">Career</span></a></div>
       <div class="nav__item"><a class="nav__link" href="#leadership"><span lang="cs">Vedení lidí</span><span lang="en">Leadership</span></a></div>
       <div class="nav__item"><a class="nav__link" href="#focus"><span lang="cs">Zaměření</span><span lang="en">Focus</span></a></div>
-      <div class="nav__item"><a class="nav__link" href="talks/"><span lang="cs">Přednášky</span><span lang="en">Talks</span></a></div>
+      <div class="nav__item"><a class="nav__link" href="#talks"><span lang="cs">Přednášky</span><span lang="en">Talks</span></a></div>
       <div class="nav__item"><a class="nav__link" href="experiments/"><span lang="cs">Experimenty</span><span lang="en">Experiments</span></a></div>
     </nav>
-    <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">J</span>Jakub Bittner</a>
     <div class="nav__actions">
       <span class="lang" role="group" aria-label="Language">
         <button type="button" data-set="cs" aria-pressed="false">CZ</button>
         <button type="button" data-set="en" aria-pressed="true">EN</button>
       </span>
-      <a class="btn btn--primary" href="https://www.linkedin.com/in/jakubbittner" rel="me"><span lang="cs">Napsat na LinkedIn</span><span lang="en">Message me on LinkedIn</span></a>
+      <a class="btn btn--primary" href="https://www.linkedin.com/in/jakubbittner" rel="me"><span class="cta-long"><span lang="cs">Napsat na LinkedIn</span><span lang="en">Message me on LinkedIn</span></span><span class="cta-short">LinkedIn</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -106,8 +102,8 @@
   <section class="hero hero--statement" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div>
-        <h1 id="hero-h"><span lang="cs">Vedoucí bezpečnostní infrastruktury, který staví od nuly</span><span lang="en">Security infrastructure lead who builds from scratch</span></h1>
-        <p class="hero__lead"><span lang="cs">Stavím bezpečnostní platformy od nuly a vedu týmy, které je provozují. 17 let pro české bezpečnostní úřady, Red Hat a IBM.</span><span lang="en">I build security platforms from scratch and lead the teams that run them. 17 years across Czech security agencies, Red Hat and IBM.</span></p>
+        <h1 id="hero-h"><span lang="cs">Stavím bezpečnostní infrastrukturu od nuly a vedu týmy</span><span lang="en">Security infrastructure lead who builds from scratch</span></h1>
+        <p class="hero__lead"><span lang="cs">17 let v českých bezpečnostních úřadech, Red Hatu a IBM. Platformy, které stavím, pak s týmem i provozuju.</span><span lang="en">I set up security platforms and lead the teams that run them. 17 years across Czech security agencies, Red Hat and IBM.</span></p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://www.linkedin.com/in/jakubbittner" rel="me"><span lang="cs">Napsat na LinkedIn</span><span lang="en">Message me on LinkedIn</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="#career"><span lang="cs">Projít kariéru</span><span lang="en">Read my career</span></a>
@@ -115,9 +111,9 @@
       </div>
       <dl class="hero__facts">
         <div><dt><span lang="cs">Praxe</span><span lang="en">Experience</span></dt><dd><span lang="cs">17 let v bezpečnosti</span><span lang="en">17 years in security</span></dd></div>
-        <div><dt><span lang="cs">Vedl jsem</span><span lang="en">Led</span></dt><dd><span lang="cs">3 inženýry v Red Hatu</span><span lang="en">3 engineers at Red Hat</span></dd></div>
+        <div><dt><span lang="cs">Vedl jsem</span><span lang="en">Led</span></dt><dd><span lang="cs">tým Infrastructure Security v Red Hatu</span><span lang="en">Infrastructure Security team at Red Hat</span></dd></div>
         <div><dt><span lang="cs">Dnes</span><span lang="en">Now</span></dt><dd><span lang="cs">Security Consultant, IBM</span><span lang="en">Security Consultant, IBM</span></dd></div>
-        <div><dt><span lang="cs">Působím</span><span lang="en">Based</span></dt><dd><span lang="cs">EU, týmy po celém světě</span><span lang="en">EU, teams worldwide</span></dd></div>
+        <div><dt><span lang="cs">Kde</span><span lang="en">Based</span></dt><dd><span lang="cs">EU, týmy po celém světě</span><span lang="en">EU, teams worldwide</span></dd></div>
       </dl>
     </div></div>
   </section>
@@ -125,23 +121,24 @@
   <section class="section statement" id="about" data-moment="word-highlight" aria-label="About">
     <div class="wrap">
       <p class="t-label"><span lang="cs">O mně</span><span lang="en">About</span></p>
-      <p class="mo-wh__text"><span lang="cs">Radši vychovám lidi, kteří mě nepotřebují, než abych byl úzkým hrdlem. Bezpečnost je moje výhoda oproti typickému IT inženýrovi: vím, kde se věci lámou, a umím je postavit <strong>bezpečně</strong> od začátku.</span><span lang="en">I would rather grow people who do not need me than be a bottleneck. Security is my edge over a typical IT engineer: I know where things break and how to build them <strong>safely</strong> from the start.</span></p>
+      <p class="mo-wh__text"><span lang="cs">Radši vychovám lidi, kteří mě nepotřebují, než abych byl úzkým hrdlem. Bezpečnost je moje výhoda oproti typickému IT inženýrovi: vím, kde vznikají slabiny, a umím věci postavit <strong>bezpečně</strong> od začátku.</span><span lang="en">I would rather grow people who do not need me than be a bottleneck. Security is my edge over a typical IT engineer: I know where things break and how to build them <strong>securely</strong> from the start.</span></p>
     </div>
   </section>
 
   <section class="section" id="career" style="--hm: 2" aria-labelledby="career-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="career-h"><span lang="cs">Od správce Linuxu po vedení týmu. <span class="muted">Šest rolí za 17 let.</span></span><span lang="en">From Linux administrator to team lead. <span class="muted">Six roles in 17 years.</span></span></h2></div>
+      <div class="section-head"><h2 id="career-h"><span lang="cs">Od správce Linuxu po vedení týmu. <span class="muted">Sedm rolí za 17 let.</span></span><span lang="en">From Linux administrator to team lead. <span class="muted">Seven roles in 17 years.</span></span></h2></div>
       <div class="grid grid--top">
-        <ul class="rows span-6">
-          <li><span class="rows__name"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/ibm.svg" alt="" width="24" height="24"></span><span>Security Consultant<br><span class="rows__org">IBM</span></span></span><span class="rows__value">2026 –</span></li>
-          <li><span class="rows__name"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/redhat.svg" alt="" width="24" height="24"></span><span>Manager, Security Infrastructure<br><span class="rows__org">Red Hat</span></span></span><span class="rows__value">2023 – 2026</span></li>
-          <li><span class="rows__name"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/redhat.svg" alt="" width="24" height="24"></span><span>Security Infrastructure Team Leader<br><span class="rows__org">Red Hat</span></span></span><span class="rows__value">2021 – 2023</span></li>
-          <li><span class="rows__name"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/redhat.svg" alt="" width="24" height="24"></span><span>Senior Information Security Analyst<br><span class="rows__org">Red Hat</span></span></span><span class="rows__value">2017 – 2023</span></li>
-          <li><span class="rows__name"><span>Cyber Security Analyst<br><span class="rows__org"><span lang="cs">NÚKIB, Národní úřad pro kybernetickou a informační bezpečnost</span><span lang="en">NÚKIB, National Cyber and Information Security Agency</span></span></span></span><span class="rows__value">2016 – 2017</span></li>
-          <li><span class="rows__name"><span>Linux Administrator<br><span class="rows__org"><span lang="cs">NBÚ, Národní bezpečnostní úřad</span><span lang="en">NBÚ, National Security Authority</span></span></span></span><span class="rows__value">2009 – 2016</span></li>
+        <ul class="rows span-7">
+          <li><span class="rows__name"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/ibm.svg" alt="" width="24" height="24"></span><span>Security Consultant<br><span class="rows__org">IBM</span><span class="rows__desc"><span lang="cs">Po přesunu do IBM pomáhám utvářet bezpečnostní infrastrukturu pro bezpečnostní organizaci Red Hatu a stále víc se soustředím na to, aby tým přirozeně pracoval s AI.</span><span lang="en">Helping shape the security infrastructure behind Red Hat’s security organisation after its move to IBM, with a growing focus on making the team AI-native.</span></span></span></span><span class="rows__value">2026 –</span></li>
+          <li><span class="rows__name"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/redhat.svg" alt="" width="24" height="24"></span><span>Manager, Security Infrastructure<br><span class="rows__org">Red Hat</span><span class="rows__desc"><span lang="cs">Postavil jsem a vedl tým, který staví a provozuje globální bezpečnostní infrastrukturu Red Hatu, od síťových senzorů po platformy na OpenShiftu. Inženýrům jsem pomáhal vyrůst v samostatné technické lídry.</span><span lang="en">Built and led the team that builds and runs Red Hat’s global security infrastructure, from network sensors to OpenShift platforms, and helped engineers grow into independent technical leaders.</span></span></span></span><span class="rows__value">2023 – 2026</span></li>
+          <li><span class="rows__name"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/redhat.svg" alt="" width="24" height="24"></span><span>Security Infrastructure Team Leader<br><span class="rows__org">Red Hat</span><span class="rows__desc"><span lang="cs">Posunul jsem tým od nástrojů pro řešení incidentů k plné odpovědnosti za infrastrukturu a automatizoval ji pomocí Ansible a GitOps.</span><span lang="en">Took the team from incident-response tooling to full ownership of the infrastructure, automating it with Ansible and GitOps.</span></span></span></span><span class="rows__value">2021 – 2023</span></li>
+          <li><span class="rows__name"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/redhat.svg" alt="" width="24" height="24"></span><span>(Senior) Information Security Analyst<br><span class="rows__org">Red Hat</span><span class="rows__desc"><span lang="cs">Řešil jsem bezpečnostní incidenty a provozoval infrastrukturu bezpečnostního týmu Red Hatu. K tomu jsem přednášel na bezpečnostních akcích a na AnsibleFestu.</span><span lang="en">Handled incident response and ran the infrastructure behind Red Hat’s security team, while speaking at security events and at AnsibleFest.</span></span></span></span><span class="rows__value">2017 – 2023</span></li>
+          <li><span class="rows__name"><span class="ic-tile ic-tile--40"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#2c3620" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.500-3 8.200-7 10-4-1.800-7-5.500-7-10V6z"/></svg></span><span>Security Auditor<br><span class="rows__org">ict-security.pro</span><span class="rows__desc"><span lang="cs">Vedl jsem technickou část bezpečnostních auditů IT v české finanční instituci, hodnocených podle ISO 27001 a české regulace kybernetické bezpečnosti.</span><span lang="en">Was the technical lead of IT security audits for a Czech financial institution, assessed against ISO 27001 and Czech cybersecurity regulation.</span></span></span></span><span class="rows__value">2018 – 2024</span></li>
+          <li><span class="rows__name"><span class="ic-tile ic-tile--40"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#2c3620" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.500-3 8.200-7 10-4-1.800-7-5.500-7-10V6z"/></svg></span><span>Cyber Security Analyst<br><span class="rows__org"><span lang="cs">NÚKIB, Národní úřad pro kybernetickou a informační bezpečnost</span><span lang="en">NÚKIB, National Cyber and Information Security Agency</span></span><span class="rows__desc"><span lang="cs">Pomáhal jsem budovat technologie pro nové Národní centrum kybernetické bezpečnosti a vedl audity v rámci prvního celostátního auditu kybernetické bezpečnosti české státní správy.</span><span lang="en">Helped build the technology for the new National Cyber Security Centre and led audits in the first national cybersecurity audit of Czech state administration.</span></span></span></span><span class="rows__value">2016 – 2017</span></li>
+          <li><span class="rows__name"><span class="ic-tile ic-tile--40"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#2c3620" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.500-3 8.200-7 10-4-1.800-7-5.500-7-10V6z"/></svg></span><span>Linux Administrator<br><span class="rows__org"><span lang="cs">NBÚ, Národní bezpečnostní úřad</span><span lang="en">NBÚ, National Security Authority</span></span><span class="rows__desc"><span lang="cs">Navrhl a zautomatizoval jsem linuxovou infrastrukturu a desktopy pro celoúřadovou síť pracovních stanic. S infrastrukturou jako kódem jsem pracoval dřív, než se ten pojem běžně používal.</span><span lang="en">Designed and automated the Linux infrastructure and desktops for an agency-wide workstation network, treating infrastructure as code before the term was common.</span></span></span></span><span class="rows__value">2009 – 2016</span></li>
         </ul>
-        <div class="span-6 start-7 stack-5">
+        <div class="span-4 start-9 stack-5">
           <p class="t-label muted"><span lang="cs">Vzdělání</span><span lang="en">Education</span></p>
           <ul class="rows">
             <li><span class="rows__name"><span><span lang="cs">Ing., Podnikové řízení</span><span lang="en">Ing., Business Management</span><br><span class="rows__org"><span lang="cs">Masarykova univerzita</span><span lang="en">Masaryk University</span></span></span></span></li>
@@ -156,11 +153,11 @@
   <section class="section ground-inverse" id="leadership" style="--hm: 2" aria-labelledby="leadership-h">
     <div class="wrap">
       <div class="section-head"><h2 id="leadership-h"><span lang="cs">Vedení lidí: založil jsem funkci a vychoval její lidi</span><span lang="en">Leadership: I founded the function and grew its people</span></h2>
-        <p class="lead"><span lang="cs">Identifikoval jsem potřebu bezpečnostní infrastruktury v Red Hatu, obhájil její smysl a postavil tým: nejdřív jako team leader, pak jako manažer tří inženýrů. Vedu jako servant leader: odstraňuji překážky, kryji tým, když je potíž, a rozvíjím lidi, dokud mě nepotřebují.</span><span lang="en">I saw the need for security infrastructure at Red Hat, made the case for it and built the team, first as team leader and then as manager of three engineers. I lead as a servant leader: I remove obstacles, shield the team when there is trouble and grow people until they no longer need me.</span></p></div>
+        <p class="lead"><span lang="cs">Viděl jsem, že Red Hat potřebuje bezpečnostní infrastrukturu, obhájil jsem to a postavil tým: nejdřív jako team leader, pak jako jeho manažer. Vedu jako servant leader: odklízím překážky, stojím za týmem, když nastane problém, a rozvíjím lidi, aby mě časem nepotřebovali.</span><span lang="en">I saw the need for security infrastructure at Red Hat, made the case for it and built the team, first as team leader and then as its manager. I lead as a servant leader: I remove obstacles, shield the team when there is trouble and grow people until they no longer need me.</span></p></div>
       <div class="grid">
-        <article class="card span-4"><svg class="ic ic-svg ic-32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></g></svg><h3><span lang="cs">Rozvoj lidí</span><span lang="en">Growing people</span></h3><p><span lang="cs">Z praktikanta se stal inženýr na úrovni architekta, který určuje směr automatizace týmu. Z juniorního kolegy vedoucí naší práce na OpenShiftu. Člověk bez zkušeností z IT vlastnil do roka svůj vlastní projekt.</span><span lang="en">An intern became an architect-level engineer who sets the team's automation direction. A junior hire grew into the lead of our OpenShift work. A career changer with no IT background owned a project of her own within a year.</span></p></article>
-        <article class="card span-4"><svg class="ic ic-svg ic-32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></svg><h3><span lang="cs">Vedení přes změnu</span><span lang="en">Leading through change</span></h3><p><span lang="cs">Když se tým přesouval z Red Hatu do IBM, udržel jsem ho soustředěný a produktivní.</span><span lang="en">When the team moved from Red Hat to IBM, I kept it focused and productive through the transition.</span></p></article>
-        <article class="card span-4"><svg class="ic ic-svg ic-32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m11 17l2 2a1 1 0 1 0 3-3"/><path d="m14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></g></svg><h3><span lang="cs">Vyjednávání, ne přikazování</span><span lang="en">Negotiating, not commanding</span></h3><p><span lang="cs">Věci se dějí dohodou priorit s ostatními týmy a kompromisem, který všechny posune dál.</span><span lang="en">I get things done by agreeing priorities with other teams and finding the compromise that moves everyone.</span></p></article>
+        <article class="card span-4"><svg class="ic ic-svg ic-32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></g></svg><h3><span lang="cs">Rozvoj lidí</span><span lang="en">Growing people</span></h3><p><span lang="cs">Z praktikanta se stal inženýr na úrovni architekta, který určuje směr automatizace týmu. Z juniorního kolegy vyrostl člověk, který vede práci na OpenShiftu. Člověk bez zkušeností z IT měl do roka na starosti vlastní projekt.</span><span lang="en">An intern became an architect-level engineer who sets the team's automation direction. A junior hire grew into the lead of our OpenShift work. A career changer with no IT background owned a project of her own within a year.</span></p></article>
+        <article class="card span-4"><svg class="ic ic-svg ic-32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></svg><h3><span lang="cs">Vedení v době změn</span><span lang="en">Leading through change</span></h3><p><span lang="cs">Když se tým přesouval z Red Hatu do IBM, udržel jsem ho soustředěný a produktivní.</span><span lang="en">When the team moved from Red Hat to IBM, I kept it focused and productive through the transition.</span></p></article>
+        <article class="card span-4"><svg class="ic ic-svg ic-32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m11 17l2 2a1 1 0 1 0 3-3"/><path d="m14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></g></svg><h3><span lang="cs">Vyjednávání, ne přikazování</span><span lang="en">Negotiating, not commanding</span></h3><p><span lang="cs">Věci se dějí dohodou priorit s ostatními týmy a kompromisem, který všechny posune dál.</span><span lang="en">I get things done by agreeing priorities with other teams and finding the compromise that moves everyone forward.</span></p></article>
       </div>
     </div>
   </section>
@@ -173,7 +170,7 @@
           <li><span lang="cs">Bezpečnostní infrastruktura a architektura ve velkém měřítku</span><span lang="en">Security infrastructure and architecture at scale</span></li>
           <li><span lang="cs">Budování a vedení bezpečnostních týmů</span><span lang="en">Building and leading security teams</span></li>
           <li><span lang="cs">Automatizace, infrastruktura jako kód a GitOps</span><span lang="en">Automation, infrastructure as code and GitOps</span></li>
-          <li><span lang="cs">AI a automatizace v IT, s bezpečností jako výhodou navíc</span><span lang="en">AI and automation across IT, with security as an added advantage</span></li>
+          <li><span lang="cs">AI a automatizace v IT, s důrazem na bezpečnost</span><span lang="en">AI and automation across IT, with security as an added advantage</span></li>
           <li><span lang="cs">Bezpečnost ve státní správě i ve firmách</span><span lang="en">Government and corporate security</span></li>
         </ul>
         <div class="span-6 start-7">
@@ -183,13 +180,33 @@
             <div class="tool"><span class="ic-tile ic-tile--72"><img class="ic" src="assets/icons/openshift.svg" alt="" width="40" height="40"></span><span>OpenShift</span></div>
             <div class="tool"><span class="ic-tile ic-tile--72"><img class="ic" src="assets/icons/kubernetes.svg" alt="" width="40" height="40"></span><span>Kubernetes</span></div>
             <div class="tool"><span class="ic-tile ic-tile--72"><img class="ic" src="assets/icons/argo.svg" alt="" width="40" height="40"></span><span>Argo CD</span></div>
-            <div class="tool"><span class="ic-tile ic-tile--72"><img class="ic" src="assets/icons/helm.svg" alt="" width="40" height="40"></span><span>Helm</span></div>
+            <div class="tool"><span class="ic-tile ic-tile--72"><img class="ic" src="assets/icons/claude-code.svg" alt="" width="40" height="40"></span><span>Claude Code</span></div>
             <div class="tool"><span class="ic-tile ic-tile--72"><img class="ic" src="assets/icons/gitlab.svg" alt="" width="40" height="40"></span><span>GitLab CI/CD</span></div>
             <div class="tool"><span class="ic-tile ic-tile--72"><img class="ic" src="assets/icons/linux-tux.svg" alt="" width="40" height="40"></span><span>Linux</span></div>
-            <p class="more" style="grid-column: 1 / -1">Arkime · Suricata · Zabbix · <span lang="cs">AI kódovací agenti</span><span lang="en">AI coding agents</span></p>
+            <p class="more" style="grid-column: 1 / -1">Helm · Arkime · Suricata · Zabbix</p>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+  <section class="section" id="talks" aria-labelledby="talks-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="talks-h"><span lang="cs">Přednášky</span><span lang="en">Talks</span></h2></div>
+      <div class="talk-list">
+      <article class="talk-card">
+        <a href="talks/excert-3/" lang="en"><img src="talks/excert-3/cover-en.jpg" width="1200" height="675" alt="Title slide: AI in Everyday Practice" loading="lazy"></a>
+        <a href="talks/excert-3/" lang="cs"><img src="talks/excert-3/cover-cs.jpg" width="1200" height="675" alt="Úvodní slide prezentace AI v každodenní praxi" loading="lazy"></a>
+        <div class="stack-4">
+          <p class="t-label"><span lang="cs">ExCERT #3 · Brno · 24. 11. 2026</span><span lang="en">ExCERT #3 · Brno · 24 Nov 2026</span></p>
+          <h3><span lang="cs">AI v každodenní praxi</span><span lang="en">AI in Everyday Practice</span></h3>
+          <p class="t-body"><span lang="cs">Jak jsme zavedli AI do práce týmu bezpečnostní infrastruktury: od chatbota přes wiki, kterou čte člověk i agent, až po home repo. A jak to celé držíme bezpečné.</span><span lang="en">How our security infrastructure team brought AI into everyday work: from a chatbot to a wiki that both humans and agents read, to a home repo. And how we keep it all safe.</span></p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="talks/excert-3/"><span lang="cs">Detail a slidy</span><span lang="en">Details and slides</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          </div>
+        </div>
+      </article>
+      </div>
+      <p class="exp-all"><a class="btn btn--secondary" href="talks/"><span lang="cs">Všechny přednášky</span><span lang="en">All talks</span></a></p>
     </div>
   </section>
   <section class="section" id="experiments" style="--hm: 2" aria-labelledby="experiments-h">
@@ -200,7 +217,7 @@
         <article class="card span-6 exp-teaser">
           <div class="exp-card__top"><span class="status status--active"><span lang="cs">aktivní</span><span lang="en">active</span></span></div>
           <h3><a href="experiments/agentic-mail/">agentic-mail</a></h3>
-          <p><span lang="cs">Soukromá schránka jen pro čtení pro AI agenta</span><span lang="en">A private, receive-only mailbox for an AI agent</span></p>
+          <p><span lang="cs">Soukromá schránka pro AI agenta, jen na příjem</span><span lang="en">A private, receive-only mailbox for an AI agent</span></p>
           <a class="exp-teaser__link" href="experiments/agentic-mail/"><span lang="cs">Číst příběh</span><span lang="en">Read the story</span> →</a>
         </article>
         <article class="card span-6 exp-teaser">
@@ -219,8 +236,8 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head--split">
-        <div><h2 id="close-h"><span lang="cs">Pojďme probrat bezpečnostní infrastrukturu</span><span lang="en">Let's talk security infrastructure</span></h2><p class="t-lead"><span lang="cs">Rád si popovídám o bezpečnostní infrastruktuře, automatizaci a AI.</span><span lang="en">Happy to talk about security infrastructure, automation and AI.</span></p></div>
-        <a class="btn btn--primary" href="https://www.linkedin.com/in/jakubbittner" rel="me"><span lang="cs">Napsat na LinkedIn</span><span lang="en">Message me on LinkedIn</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h"><span lang="cs">Potřebujete poradit s bezpečností nebo AI?</span><span lang="en">Need advice on security or AI?</span></h2><p class="t-lead"><span lang="cs">Můžu pomoct s bezpečnostní infrastrukturou a automatizací, se zabezpečením AI i s jejím využitím, které mě hodně baví. Ozvat se můžete i kvůli přednášce nebo jen tak.</span><span lang="en">I can help with security infrastructure and automation, with keeping AI secure, and with putting it to work, which I really enjoy. Talks and a plain hello are welcome too.</span></p></div>
+        <a class="btn btn--primary" href="https://www.linkedin.com/in/jakubbittner" rel="me"><span lang="cs">Domluvit konzultaci</span><span lang="en">Ask about consulting</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
     </div>
     <div class="closing__links">
@@ -234,11 +251,11 @@
         <div class="span-3 footer__col"><h3><span lang="cs">Kontakt</span><span lang="en">Contact</span></h3><ul>
           <li><a href="https://www.linkedin.com/in/jakubbittner" rel="me">LinkedIn</a></li>
           <li><a href="https://github.com/rexcze" rel="me">GitHub</a></li>
-          <li id="mail-row" hidden><a id="mail" href="#">E-mail</a></li></ul></div>
+          <li hidden><a class="mail" href="#">E-mail</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span class="lang" role="group" aria-label="Language"><button type="button" data-set="cs" aria-pressed="false">CZ</button><button type="button" data-set="en" aria-pressed="true">EN</button></span>
-        <span>&copy; <span id="y">2026</span> Jakub Bittner &nbsp; <span lang="cs">Názory jsou moje osobní.</span><span lang="en">Views are my own.</span></span>
+        <span>&copy; <span class="year">2026</span> Jakub Bittner &nbsp; <span lang="cs">Názory jsou moje osobní.</span><span lang="en">Views are my own.</span></span>
         <span><span lang="cs">Názvy a loga produktů jsou ochranné známky jejich vlastníků.</span><span lang="en">Product names and logos are trademarks of their owners.</span></span>
       </div>
     </div>
@@ -250,30 +267,7 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script>
-  (function () {
-    var root = document.documentElement;
-    function set(l) {
-      root.classList.toggle('en', l === 'en');
-      root.lang = l;
-      document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
-      document.querySelectorAll('[data-cs]').forEach(function (e) { var t = e.getAttribute('data-' + l); if (e.matches('a')) e.textContent = t; else e.setAttribute('aria-label', t); });
-      try { localStorage.setItem('lang', l); } catch (e) {}
-    }
-    var saved = null;
-    try { saved = localStorage.getItem('lang'); } catch (e) {}
-    set(saved || ((navigator.language || 'cs').slice(0, 2) === 'cs' ? 'cs' : 'en'));
-    document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
-    document.getElementById('y').textContent = new Date().getFullYear();
-    var m = document.getElementById('mail');
-    var addr = ['rexcze', 'gmail.com'].join('@');
-    m.href = 'mailto:' + addr;
-    m.textContent = addr;
-    document.getElementById('mail-row').hidden = false;
-  })();
-</script>
 <!-- Cloudflare Web Analytics (cookieless) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "575ea0f885684153b98e15616776df1f"}'></script>
-<div class="uc-note" role="note"><span lang="cs">Web je ve výstavbě</span><span lang="en">Site under construction</span></div>
 </body>
 </html>
