@@ -2,9 +2,10 @@
 <html lang="en" class="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
 <head>
 <meta charset="utf-8">
+<script src="../../assets/lang.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>nutrition-framework · Experiments · Jakub Bittner</title>
-<meta name="description" content="A set of rules and an AI agent that plans meals and fills the grocery basket on Rohlik. An experiment by Jakub Bittner.">
+<title data-cs="nutrition-framework · Experimenty · Jakub Bittner" data-en="nutrition-framework · Experiments · Jakub Bittner">nutrition-framework · Experiments · Jakub Bittner</title>
+<meta name="description" content="A set of rules and an AI agent that plans meals and fills the grocery basket on Rohlik. An experiment by Jakub Bittner." data-cs="Sada pravidel a AI agent, který plánuje jídlo a plní košík na Rohlíku. Experiment Jakuba Bittnera." data-en="A set of rules and an AI agent that plans meals and fills the grocery basket on Rohlik. An experiment by Jakub Bittner.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="nutrition-framework · Jakub Bittner">
 <meta property="og:description" content="A set of rules and an AI agent that plans meals and fills the grocery basket on Rohlik. An experiment by Jakub Bittner.">
@@ -39,44 +40,17 @@
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<style>
-  body [lang="en"] { display: none; }
-  html.en body [lang="cs"] { display: none; }
-  html.en body [lang="en"] { display: revert; }
-  .lang { display: inline-flex; gap: var(--s-1); }
-  .lang button { font: inherit; font-weight: 500; font-size: 15px; background: none; border: 0; color: var(--muted); cursor: pointer; min-width: 44px; min-height: 44px; padding: 0 var(--s-2); }
-  .lang button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
-  .talk-cover { display: block; width: 100%; height: auto; border-radius: var(--r-card, 16px); box-shadow: 0 18px 40px rgba(0,0,0,.18); }
-  .talk-meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); color: var(--muted); }
-  .decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s-4); }
-  .deck { background: var(--surface); border-radius: var(--r-card, 16px); padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-4); }
-  .deck h3 { margin: 0; }
-  .talk-block { padding-block: clamp(40px, 7vw, 96px); }
-  .talk-hero { padding-top: 128px; }
-  .talk-block + .talk-block { border-top: 1px solid rgba(28,28,28,.12); }
-  .talk-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; margin: 0; hyphens: manual; -webkit-hyphens: manual; }
-  .talk-foot { padding-block: 32px 48px; border-top: 1px solid rgba(28,28,28,.12); color: var(--muted); }
-  .talk-foot__row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-  .talk-foot a { color: inherit; }
-  .points { display: grid; gap: var(--s-3); padding-left: 1.2em; margin: 0; }
-  .talk-list { display: grid; gap: var(--s-4); }
-  .talk-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-5); align-items: center; background: var(--surface); border-radius: var(--r-card, 16px); padding: var(--s-5); }
-  .talk-card img { display: block; width: 100%; height: auto; border-radius: 12px; }
-  .talk-card h2 { margin: 0; font-size: var(--t-h2, 32px); }
-  @media (max-width: 767px) { .talk-card { grid-template-columns: 1fr; } }
-</style>
-<link rel="stylesheet" href="../../assets/construction.css">
-<link rel="stylesheet" href="../../assets/experiments.css">
+<link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 
-<header class="nav nav--split">
+<header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top" data-cs="Přeskočit na obsah" data-en="Skip to content">Skip to content</a>
+    <a class="nav__logo" href="../../"><span class="mark mark--initial" aria-hidden="true">J</span>Jakub Bittner</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="../"><span lang="cs">← Experimenty</span><span lang="en">← Experiments</span></a></div>
     </nav>
-    <a class="nav__logo" href="../../"><span class="mark mark--initial" aria-hidden="true">J</span>Jakub Bittner</a>
     <div class="nav__actions">
       <span class="lang" role="group" aria-label="Language">
         <button type="button" data-set="cs" aria-pressed="false">CZ</button>
@@ -104,7 +78,7 @@
       <div class="grid">
         <div class="span-4 stack-4"><h2><span lang="cs">Proč jsem to postavil</span><span lang="en">Why I built it</span></h2></div>
         <div class="span-8 stack-4 t-body">
-          <p><span lang="cs">Příprava jídla je pro mě věčný boj: každý den se znovu rozhodovat, co jíst, co koupit a kdy to uvařit. Chtěl jsem systém pravidel, který tohle rozhodování odstraní a nechá ho na agentovi. Já jen jím podle plánu a odešlu objednávku.</span><span lang="en">Preparing food is a constant fight for me: deciding every day what to eat, what to buy and when to cook it. I wanted a set of rules that removes those decisions and hands them to an agent. I just eat by the plan and place the order.</span></p>
+          <p><span lang="cs">Příprava jídla je pro mě věčný boj: každý den se znovu rozhodovat, co jíst, co koupit a kdy to uvařit. Chtěl jsem systém pravidel, který tohle rozhodování odstraní a nechá ho na agentovi. Já jen jím podle plánu a odešlu objednávku.</span><span lang="en">Preparing food is a constant struggle for me: deciding every day what to eat, what to buy and when to cook it. I wanted a set of rules that removes those decisions and hands them to an agent. I just eat by the plan and place the order.</span></p>
           <p><span lang="cs">Cílem je rekompozice těla (méně tuku, víc svalů), ale hlavně to, aby se to dalo dlouhodobě dodržet bez vaření a bez přemýšlení.</span><span lang="en">The goal is body recomposition (less fat, more muscle), but above all something I can keep up long term without cooking or thinking about it.</span></p>
         </div>
       </div>
@@ -163,44 +137,35 @@
     </div>
   </div>
   <div class="talk-block">
-    <div class="wrap stack-4">
-      <h2><span lang="cs">Stav experimentu</span><span lang="en">Where it stands</span></h2>
-      <p class="t-body"><span lang="cs">Zkouším to a průběžně upravuju podle toho, co v praxi nefunguje. Jestli se z toho stane něco trvalého, nevím. Pravidla i poučení se ale dál doplňují.</span><span lang="en">I am trying it out and adjusting as things break in practice. Whether it becomes something lasting, I do not know. The rules and lessons keep getting updated for now.</span></p>
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-4"><h2><span lang="cs">Stav experimentu</span><span lang="en">Where it stands</span></h2></div>
+        <div class="span-8 stack-4 t-body">
+        <p class="t-body"><span lang="cs">Zkouším to a průběžně upravuju podle toho, co v praxi nefunguje. Jestli se z toho stane něco trvalého, nevím. Pravidla i poučení se ale dál doplňují.</span><span lang="en">I am trying it out and adjusting as things break in practice. Whether it becomes something lasting, I do not know. The rules and lessons keep getting updated for now.</span></p>
+        </div>
+      </div>
     </div>
   </div>
 </main>
 
 <footer class="talk-foot">
-  <div class="wrap talk-foot__row">
-    <span>&copy; <span id="y">2026</span> <a href="../../">Jakub Bittner</a> · <a href="https://www.linkedin.com/in/jakubbittner" rel="me">LinkedIn</a></span>
-    <span class="lang" role="group" aria-label="Language"><button type="button" data-set="cs" aria-pressed="false">CZ</button><button type="button" data-set="en" aria-pressed="true">EN</button></span>
+  <div class="wrap">
+    <div class="talk-foot__cta">
+      <p class="t-lead"><span lang="cs">Potřebujete konzultaci k bezpečnostní infrastruktuře?</span><span lang="en">Need advice on your security infrastructure?</span></p>
+      <a class="btn btn--primary" href="https://www.linkedin.com/in/jakubbittner" rel="me"><span lang="cs">Domluvit konzultaci</span><span lang="en">Ask about consulting</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="talk-foot__row">
+      <span>&copy; <span class="year">2026</span> <a href="../../">Jakub Bittner</a></span>
+      <span class="talk-foot__links"><a href="https://www.linkedin.com/in/jakubbittner" rel="me">LinkedIn</a><a href="https://github.com/rexcze" rel="me">GitHub</a><span hidden><a class="mail" href="#">E-mail</a></span></span>
+      <span class="lang" role="group" aria-label="Language"><button type="button" data-set="cs" aria-pressed="false">CZ</button><button type="button" data-set="en" aria-pressed="true">EN</button></span>
+    </div>
   </div>
 </footer>
 
 <script type="module" src="../../assets/system.js"></script>
 <script type="module" src="../../assets/motion/motion.js"></script>
 <script type="module" src="../../assets/layout/layout.js"></script>
-<script>
-  (function () {
-    var root = document.documentElement;
-    function set(l) {
-      root.classList.toggle('en', l === 'en');
-      root.lang = l;
-      document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
-      document.querySelectorAll('[data-cs]').forEach(function (e) { var t = e.getAttribute('data-' + l); if (e.matches('a')) e.textContent = t; else e.setAttribute('aria-label', t); });
-      try { localStorage.setItem('lang', l); } catch (e) {}
-    }
-    var saved = null;
-    try { saved = localStorage.getItem('lang'); } catch (e) {}
-    var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'cs' || q === 'en') saved = q;
-    set(saved || ((navigator.language || 'cs').slice(0, 2) === 'cs' ? 'cs' : 'en'));
-    document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
-    document.getElementById('y').textContent = new Date().getFullYear();
-  })();
-</script>
 <!-- Cloudflare Web Analytics (cookieless) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "575ea0f885684153b98e15616776df1f"}'></script>
-<div class="uc-note" role="note"><span lang="cs">Web je ve výstavbě</span><span lang="en">Site under construction</span></div>
 </body>
 </html>

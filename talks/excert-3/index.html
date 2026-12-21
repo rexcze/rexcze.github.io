@@ -2,9 +2,10 @@
 <html lang="en" class="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
 <head>
 <meta charset="utf-8">
+<script src="../../assets/lang.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI in Everyday Practice: talk at ExCERT #3 · Jakub Bittner</title>
-<meta name="description" content="How a security infrastructure team brought AI agents into everyday work: from a browser chatbot to an agent-readable wiki and a home repo, kept safe in four layers. Slides in English and Czech.">
+<title data-cs="AI v každodenní praxi: přednáška na ExCERT #3 · Jakub Bittner" data-en="AI in Everyday Practice: talk at ExCERT #3 · Jakub Bittner">AI in Everyday Practice: talk at ExCERT #3 · Jakub Bittner</title>
+<meta name="description" content="How a security infrastructure team brought AI agents into everyday work: from a browser chatbot to an agent-readable wiki and a home repo, kept safe in four layers. Slides in English and Czech." data-cs="Jak tým bezpečnostní infrastruktury zavedl AI agenty do každodenní práce a jak to drží bezpečné. Slidy česky i anglicky." data-en="How a security infrastructure team brought AI agents into everyday work: from a browser chatbot to an agent-readable wiki and a home repo, kept safe in four layers. Slides in English and Czech.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI in Everyday Practice: how we bring AI into our team’s work">
 <meta property="og:description" content="Talk at ExCERT #3, Brno. Slides in English and Czech, as a web page and PDF.">
@@ -39,38 +40,17 @@
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<style>
-  body [lang="en"] { display: none; }
-  html.en body [lang="cs"] { display: none; }
-  html.en body [lang="en"] { display: revert; }
-  .lang { display: inline-flex; gap: var(--s-1); }
-  .lang button { font: inherit; font-weight: 500; font-size: 15px; background: none; border: 0; color: var(--muted); cursor: pointer; min-width: 44px; min-height: 44px; padding: 0 var(--s-2); }
-  .lang button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
-  .talk-cover { display: block; width: 100%; height: auto; border-radius: var(--r-card, 16px); box-shadow: 0 18px 40px rgba(0,0,0,.18); }
-  .talk-meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); color: var(--muted); }
-  .decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s-4); }
-  .deck { background: var(--surface); border-radius: var(--r-card, 16px); padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-4); }
-  .deck h3 { margin: 0; }
-  .talk-block { padding-block: clamp(40px, 7vw, 96px); }
-  .talk-hero { padding-top: 128px; }
-  .talk-block + .talk-block { border-top: 1px solid rgba(28,28,28,.12); }
-  .talk-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; margin: 0; hyphens: manual; -webkit-hyphens: manual; }
-  .talk-foot { padding-block: 32px 48px; border-top: 1px solid rgba(28,28,28,.12); color: var(--muted); }
-  .talk-foot__row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-  .talk-foot a { color: inherit; }
-  .points { display: grid; gap: var(--s-3); padding-left: 1.2em; margin: 0; }
-</style>
-<link rel="stylesheet" href="../../assets/construction.css">
+<link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 
-<header class="nav nav--split">
+<header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top" data-cs="Přeskočit na obsah" data-en="Skip to content">Skip to content</a>
+    <a class="nav__logo" href="../../"><span class="mark mark--initial" aria-hidden="true">J</span>Jakub Bittner</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="../"><span lang="cs">← Přednášky</span><span lang="en">← Talks</span></a></div>
     </nav>
-    <a class="nav__logo" href="../../"><span class="mark mark--initial" aria-hidden="true">J</span>Jakub Bittner</a>
     <div class="nav__actions">
       <span class="lang" role="group" aria-label="Language">
         <button type="button" data-set="cs" aria-pressed="false">CZ</button>
@@ -147,36 +127,23 @@
 </main>
 
 <footer class="talk-foot">
-  <div class="wrap talk-foot__row">
-    <span>&copy; <span id="y">2026</span> <a href="../../">Jakub Bittner</a> · <a href="https://www.linkedin.com/in/jakubbittner" rel="me">LinkedIn</a></span>
-    <span class="lang" role="group" aria-label="Language"><button type="button" data-set="cs" aria-pressed="false">CZ</button><button type="button" data-set="en" aria-pressed="true">EN</button></span>
+  <div class="wrap">
+    <div class="talk-foot__cta">
+      <p class="t-lead"><span lang="cs">Potřebujete konzultaci k bezpečnostní infrastruktuře?</span><span lang="en">Need advice on your security infrastructure?</span></p>
+      <a class="btn btn--primary" href="https://www.linkedin.com/in/jakubbittner" rel="me"><span lang="cs">Domluvit konzultaci</span><span lang="en">Ask about consulting</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="talk-foot__row">
+      <span>&copy; <span class="year">2026</span> <a href="../../">Jakub Bittner</a></span>
+      <span class="talk-foot__links"><a href="https://www.linkedin.com/in/jakubbittner" rel="me">LinkedIn</a><a href="https://github.com/rexcze" rel="me">GitHub</a><span hidden><a class="mail" href="#">E-mail</a></span></span>
+      <span class="lang" role="group" aria-label="Language"><button type="button" data-set="cs" aria-pressed="false">CZ</button><button type="button" data-set="en" aria-pressed="true">EN</button></span>
+    </div>
   </div>
 </footer>
 
 <script type="module" src="../../assets/system.js"></script>
 <script type="module" src="../../assets/motion/motion.js"></script>
 <script type="module" src="../../assets/layout/layout.js"></script>
-<script>
-  (function () {
-    var root = document.documentElement;
-    function set(l) {
-      root.classList.toggle('en', l === 'en');
-      root.lang = l;
-      document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
-      document.querySelectorAll('[data-cs]').forEach(function (e) { var t = e.getAttribute('data-' + l); if (e.matches('a')) e.textContent = t; else e.setAttribute('aria-label', t); });
-      try { localStorage.setItem('lang', l); } catch (e) {}
-    }
-    var saved = null;
-    try { saved = localStorage.getItem('lang'); } catch (e) {}
-    var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'cs' || q === 'en') saved = q;
-    set(saved || ((navigator.language || 'cs').slice(0, 2) === 'cs' ? 'cs' : 'en'));
-    document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
-    document.getElementById('y').textContent = new Date().getFullYear();
-  })();
-</script>
 <!-- Cloudflare Web Analytics (cookieless) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "575ea0f885684153b98e15616776df1f"}'></script>
-<div class="uc-note" role="note"><span lang="cs">Web je ve výstavbě</span><span lang="en">Site under construction</span></div>
 </body>
 </html>
